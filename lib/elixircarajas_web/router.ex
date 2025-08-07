@@ -18,6 +18,11 @@ defmodule ElixircarajasWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/events", EventLive.Index, :index
+    live "/events/new", EventLive.Form, :new
+    live "/events/:id", EventLive.Show, :show
+    live "/events/:id/edit", EventLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
