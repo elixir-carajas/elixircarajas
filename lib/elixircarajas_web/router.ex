@@ -26,9 +26,10 @@ defmodule ElixircarajasWeb.Router do
   end
 
   # Other scopes may use custom stacks.
-  # scope "/api", ElixircarajasWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", ElixircarajasWeb do
+    pipe_through :api
+    resources "/events", EventController, except: [:new, :edit]
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:elixircarajas, :dev_routes) do
